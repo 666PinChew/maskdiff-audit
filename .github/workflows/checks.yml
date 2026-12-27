@@ -1,0 +1,54 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    timeout-minutes: 20
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install tools
+        run: python -m pip install ".[test,browser]"
+      - name: Install Chromium
+        run: python -m playwright install chromium
+      - name: Check formatting
+        run: python -m ruff format --check src tests scripts
+      - name: Lint
+        run: python -m ruff check src tests scripts
+      - name: Type check
+        run: python -m mypy src/maskdiff
+      - name: Build the wheel from the source distribution
+        run: python -m build
+      - name: Validate distribution contents and docs
+        run: python scripts/check_release.py
+      - name: Install the wheel under test
+        run: python -c "from pathlib import Path; import subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-deps', '--force-reinstall', str(next(Path('dist').glob('*.whl')))])"
+      - name: Test including required browser checks
+        env:
+          MASKDIFF_REQUIRE_BROWSER: "1"
+        run: python -m pytest -q -rs
+      - name: Reproduce reference metrics
+        run: |
+          maskdiff demo --out ci-audit
+          python -c "from pathlib import Path; assert Path('examples/demo/metrics.json').read_bytes() == Path('ci-audit/metrics.json').read_bytes()"

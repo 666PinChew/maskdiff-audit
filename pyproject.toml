@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maskdiff-audit"
+dynamic = ["version"]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["coco", "yolo", "instance-segmentation", "computer-vision", "annotations"]
+description = "Local, reproducible COCO to YOLO instance segmentation export audits"
+readme = "docs/package.md"
+requires-python = ">=3.11"
+dependencies = [
+ "numpy>=1.26", "scipy>=1.11", "pycocotools>=2.0.8",
+ "fastapi>=0.115", "uvicorn>=0.30",
+ "Jinja2>=3.1.5", "PyYAML>=6"
+]
+[project.optional-dependencies]
+test = ["pytest>=8","httpx>=0.27","ruff>=0.11","build>=1.2","mypy>=1.14","types-PyYAML"]
+benchmark = ["psutil>=6"]
+browser = ["playwright>=1.48"]
+baseline = ["opencv-python-headless>=4.10"]
+field = ["opencv-python-headless>=4.10", "Pillow>=10"]
+
+[project.scripts]
+maskdiff = "maskdiff.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "maskdiff.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maskdiff = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+[tool.mypy]
+check_untyped_defs = true
+ignore_missing_imports = true
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]
+
+[project.urls]
+Repository = "https://github.com/666PinChew/maskdiff-audit"
+Issues = "https://github.com/666PinChew/maskdiff-audit/issues"

@@ -1,0 +1,264 @@
+{
+  "by_dataset_and_exporter": {
+    "coco-holdout/sv": {
+      "details": {
+        "hole_coverage_groups": 32,
+        "iou_below_095": 223,
+        "new_hole_pixels": 139,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 496
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 158
+      },
+      "not_scored": {
+        "empty_both": 2
+      }
+    },
+    "coco-holdout/ultra": {
+      "details": {
+        "hole_coverage_groups": 1,
+        "iou_below_095": 2,
+        "new_hole_pixels": 1,
+        "notes_only_images": 54,
+        "one_pixel": 46
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 428,
+        "TP": 68
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 104,
+        "TP": 54
+      },
+      "not_scored": {
+        "unconfirmed_negative": 2
+      }
+    },
+    "coco/sv": {
+      "details": {
+        "hole_coverage_groups": 50,
+        "iou_below_095": 377,
+        "new_hole_pixels": 113,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 880
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 315
+      },
+      "not_scored": {
+        "bbox_or_two_points": 1,
+        "empty_both": 3,
+        "empty_raster": 1
+      }
+    },
+    "coco/ultra": {
+      "details": {
+        "hole_coverage_groups": 0,
+        "iou_below_095": 1,
+        "new_hole_pixels": 0,
+        "notes_only_images": 119,
+        "one_pixel": 84
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 755,
+        "TP": 130
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 205,
+        "TP": 112
+      },
+      "not_scored": {
+        "unconfirmed_negative": 3
+      }
+    },
+    "penn/sv": {
+      "details": {
+        "hole_coverage_groups": 17,
+        "iou_below_095": 0,
+        "new_hole_pixels": 43,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 170
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 170
+      },
+      "not_scored": {}
+    },
+    "penn/ultra": {
+      "details": {
+        "hole_coverage_groups": 21,
+        "iou_below_095": 4,
+        "new_hole_pixels": 5612,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 170
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 170
+      },
+      "not_scored": {}
+    },
+    "taco-holdout/sv": {
+      "details": {
+        "hole_coverage_groups": 0,
+        "iou_below_095": 12,
+        "new_hole_pixels": 0,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 65
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 32
+      },
+      "not_scored": {}
+    },
+    "taco-holdout/ultra": {
+      "details": {
+        "hole_coverage_groups": 0,
+        "iou_below_095": 0,
+        "new_hole_pixels": 0,
+        "one_pixel": 3
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 6,
+        "TP": 59
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 1,
+        "TP": 31
+      },
+      "not_scored": {}
+    },
+    "taco/sv": {
+      "details": {
+        "hole_coverage_groups": 4,
+        "iou_below_095": 22,
+        "new_hole_pixels": 363,
+        "one_pixel": 0
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 122
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 64
+      },
+      "not_scored": {}
+    },
+    "taco/ultra": {
+      "details": {
+        "hole_coverage_groups": 3,
+        "iou_below_095": 0,
+        "new_hole_pixels": 19,
+        "one_pixel": 6
+      },
+      "errors": {},
+      "groups": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 6,
+        "TP": 116
+      },
+      "images": {
+        "FN": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 64
+      },
+      "not_scored": {}
+    }
+  },
+  "totals": {
+    "details": {
+      "hole_coverage_groups": 128,
+      "iou_below_095": 641,
+      "new_hole_pixels": 6290,
+      "notes_only_images": 173,
+      "one_pixel": 139
+    },
+    "errors": {},
+    "groups": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 1195,
+      "TP": 2276
+    },
+    "images": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 310,
+      "TP": 1170
+    },
+    "not_scored": {
+      "bbox_or_two_points": 1,
+      "empty_both": 5,
+      "empty_raster": 1,
+      "unconfirmed_negative": 5
+    }
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="maskdiff-token" content="{{token}}" />
+    <title>MaskDiff • Review an export</title>
+    <style>
+      {{css|safe}}
+      .wrap{max-width:1080px}
+      .intro{display:flex;align-items:center;justify-content:space-between;margin:42px 0 25px;gap:24px}
+      .intro h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;line-height:1.13;margin:8px 0}
+      .intro p,.step p{margin:6px 0 16px;color:var(--muted)}
+      .intro svg{width:210px;flex-shrink:0}
+      form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+      .step{background:#fff;border-radius:16px;border:1px solid var(--line);padding:24px;min-width:0}
+      .step h2{font-size:18px;display:flex;gap:10px;align-items:center}
+      .step h2 span{background:#e1f6f1;color:#006459;border-radius:8px;padding:4px 9px;font:600 15px var(--mono)}
+      .field{display:block;font-weight:600;margin:14px 0 4px}
+      .field small{font-weight:400;color:var(--muted)}
+      input[type=file]{display:block;width:100%;border:1px dashed #b4c7ce;background:#f8fafb;padding:10px;border-radius:10px;font-size:13px;margin-top:5px;font-weight:400}
+      input::file-selector-button{padding:6px 10px;margin-right:10px;border:1px solid var(--line);border-radius:6px;font-weight:600;cursor:pointer;color:var(--ink);background:white}
+      input[type=number]{border:1px solid #c2d0d6;padding:8px 10px;border-radius:7px;background:white;width:100%}
+      #review,#run{width:100%;margin-top:18px;min-height:44px}
+      #rows{max-height:310px;overflow:auto}
+      .maprow,.mapHead{display:grid;grid-template-columns:1fr 80px 1fr;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+      .mapHead{color:var(--muted);font-size:12px;font-weight:600}
+      #placeholder{padding:28px 14px;text-align:center;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--muted);background:#f8fafb}
+      #notice{padding:14px 16px;background:#e3f2f1;color:#155b54;border-radius:10px;margin:0 0 15px}
+      #notice:empty{display:none}#notice.error{background:#fff0e9;color:#9a331a}
+      .agree{display:flex;gap:8px;align-items:baseline;margin:15px 0 6px;cursor:pointer}
+      .agree input{margin:0;accent-color:var(--teal)}
+      .options{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+      .options .flex>*{flex:1}
+      .options input[type=number]{margin-top:6px}
+      .options summary{color:var(--teal);font-weight:600}
+      #saveMap{margin-top:8px}
+      fieldset{margin:0;padding:0;border:0;min-width:0}
+      @media(max-width:760px){form{grid-template-columns:1fr}.intro svg{display:none}.intro{margin:25px 0 12px}.step{padding:16px}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/" aria-label="MaskDiff"
+          ><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#132733" />
+            <path d="M8 24V11l10 7 10-7v13" stroke="#59dfcc" stroke-width="3" />
+            <path d="M8 18l10 7 10-7" stroke="white" stroke-width="2.5" /></svg
+          >MaskDiff</a
+        >
+        <span class="topsub">Dataset review</span><span class="spacer"></span
+        ><span class="state">Local session</span> <a class="btn primary" href="/demo" target="_blank" rel="noopener">Try the demo ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker">COCO <span>→</span> YOLO SEGMENTATION</div>
+          <h1>What changed in your masks?</h1>
+          <p>
+            Check an export before training. Only annotations are needed. Files stay on this computer.
+          </p>
+        </div>
+        <svg viewBox="0 0 224 104" aria-hidden="true">
+          <rect width="94" height="94" rx="14" y="5" fill="#132733" />
+          <rect width="94" height="94" rx="14" x="130" y="5" fill="#132733" />
+          <g id="ring">
+            <circle cx="47" cy="52" r="34" fill="#2c6573" stroke="#7fffe2" stroke-width="1.6" />
+            <circle cx="47" cy="52" r="17" stroke="#7fffe2" fill="#132733" />
+            <circle
+              cx="47"
+              cy="52"
+              r="26"
+              fill="none"
+              stroke="#132733"
+              stroke-width="7"
+              stroke-dasharray=".1 20.32"
+              stroke-linecap="round"
+            />
+          </g>
+          <use href="#ring" x="130" />
+          <circle cx="177" cy="52" r="17" fill="#fd7a56" />
+          <circle
+            cx="177"
+            cy="52"
+            r="26"
+            fill="none"
+            stroke="#fd7a56"
+            stroke-width="7"
+            stroke-dasharray=".1 20.32"
+            stroke-linecap="round"
+          />
+          <path d="M103 52h17m-7-7 7 7-7 7" stroke="#006e64" stroke-width="2" fill="none" />
+        </svg>
+      </div>
+      <div role="status" id="notice"></div>
+      <form id="audit">
+        <fieldset class="step" id="source">
+          <h2><span>1</span> Choose annotations</h2>
+          <p>
+            For a COCO path like <code>train/part.png</code>, choose the folder containing
+            <code>train/part.txt</code>. Keep its subfolders.
+          </p>
+          <label class="field"
+            >COCO instances file<input id="coco" type="file" accept=".json" required
+          /></label>
+          <label class="field"
+            >YOLO labels folder<input id="labels" type="file" webkitdirectory multiple required
+          /></label>
+          <label class="field"
+            >data.yaml <small> · optional class names</small
+            ><input id="yaml" type="file" accept=".yaml,.yml"
+          /></label>
+          <label class="field"
+            >mapping.json <small> · optional saved mapping</small
+            ><input id="saved" type="file" accept=".json"
+          /></label>
+          <button id="review" type="button" class="btn">Review class mapping →</button>
+        </fieldset>
+        <fieldset class="step" id="settings">
+          <h2><span>2</span> Confirm class mapping</h2>
+          <p>
+            Check each suggested YOLO index against the export. You can save this mapping for the CLI.
+          </p>
+          <div id="placeholder">Choose your files, then review the mapping.</div>
+          <div class="mapHead" id="mapHead" hidden>
+            <span>COCO ID · name</span><span>YOLO ID</span><span>YOLO name</span>
+          </div>
+          <div id="rows"></div>
+          <label class="agree"
+            ><input type="checkbox" id="confirm" required disabled />I verified every class index.</label
+          >
+          <button id="saveMap" class="btn" type="button" disabled>↓ Save mapping.json</button>
+          <details class="options">
+            <summary>Report options</summary>
+            <div class="flex">
+              <label class="field"
+                >Previews (0–50)<input type="number" id="limit" min="0" max="50" value="20" required
+              /></label>
+              <label class="field"
+                >Hole cutoff (px)<input
+                  type="number"
+                  id="threshold"
+                  min="1"
+                  max="100000000"
+                  value="4"
+                  required
+              /></label>
+            </div>
+            <label class="agree"
+              ><input id="share" type="checkbox" />Replace names and remove source records</label
+            >
+            <p>Previews may reveal sensitive shapes. Set previews to 0 to omit geometry.</p>
+          </details>
+          <button id="run" type="submit" disabled class="btn primary">Generate report →</button>
+        </fieldset>
+      </form>
+      <footer>MaskDiff <span>•</span> Pixel-center comparison <span>•</span> No cloud services</footer>
+    </main>
+    <script>
+      {{js|safe}}
+    </script>
+  </body>
+</html>

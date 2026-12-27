@@ -1,0 +1,19 @@
+include README.md CONTRIBUTING.md SECURITY.md
+include docs/*.md
+include docs/field-*.json
+include docs/assets/report.png
+include docs/assets/overview.gif
+include docs/assets/social-preview.png
+include docs/assets/walkthrough.mp4
+include examples/README.md
+include examples/demo/metrics.json examples/demo/metrics.csv examples/demo/report.html
+include examples/demo/input/coco.json examples/demo/input/mapping.json
+include examples/demo/input/labels/bench/washer.txt
+include examples/demo/input/labels/control/part_02[2345].txt
+include examples/demo/input/labels/line-01/flange_017.txt
+include examples/demo/input/labels/line-01/joint_018.txt
+include examples/demo/input/labels/line-01/bracket_019.txt
+include examples/demo/input/labels/line-02/seal_020.txt
+include examples/demo/input/labels/line-02/tab_021.txt
+include scripts/*.py
+include tests/*.py

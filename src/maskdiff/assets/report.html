@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The viewer is distributed under the following terms. Annotations retain their own terms.
+{{viewer_license|safe}}    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>MaskDiff • Segmentation audit</title>
+    <style>
+      {{css|safe}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#" aria-label="MaskDiff"
+          ><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#132733" />
+            <path d="M8 24V11l10 7 10-7v13" stroke="#59dfcc" stroke-width="3" />
+            <path d="M8 18l10 7 10-7" stroke="white" stroke-width="2.5" /></svg
+          >MaskDiff</a
+        >
+        <span class="topsub">{% if demo %}Sample tour{% else %}Dataset review{% endif %}</span><span class="spacer"></span>
+        <span id="offline" class="state">Offline report</span>
+        <button class="btn" id="csv">CSV</button><button class="btn" id="json">JSON</button>
+        <button class="btn primary" id="save">↓ Save HTML</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>This local report needs JavaScript to read its embedded measurements. Open the downloaded HTML in a browser.</noscript>
+      {% if demo %}
+      <section class="tour" aria-label="Guided sample tour">
+        <div class="tourbar">
+          <span class="kicker">TRY A CASE</span>
+          <button data-case="flange_017.png" data-hint="Switch between COCO and YOLO. The instance count stayed at one, but all nine holes disappeared.">Filled holes</button>
+          <button data-case="joint_018.png" data-hint="Both masks cover the same pixels. The solid and dashed lines show where two instances meet.">IoU 1.00</button>
+          <button data-case="washer.png" data-hint="One 20 × 10 hole was filled. Check the fraction below the overlay to verify the 200 added pixels.">200 pixels</button>
+          <button data-case="tab_021.png" data-hint="One pixel was lost. Zoom in on the blue corner, then turn contours back on to check its position." data-pixel="1">One pixel</button>
+        </div>
+        <p id="hint" aria-live="polite">Choose a case to compare the masks.</p>
+      </section>
+      {% else %}
+      <div class="heading">
+        <div>
+          <div class="kicker">COCO <span>→</span> YOLO SEGMENTATION</div>
+          <h1>Annotation audit</h1>
+        </div>
+        <div id="coverage" class="note"></div>
+      </div>
+      {% endif %}
+      <div class="kpis" id="kpis"></div>
+      <div id="alerts"></div>
+      <section class="work">
+        <aside>
+          <div class="listhead">
+            <h2>Images</h2>
+            <span class="spacer"></span><span id="range" class="note"></span>
+          </div>
+          <div class="filters">
+            <input id="query" type="search" placeholder="Find an image…" aria-label="Search images" />
+            <select id="filter" aria-label="Filter findings">
+              <option value="all">All images</option>
+              <option value="changed">Mask changes</option>
+              <option value="same">Same masks</option>
+              <option value="notes">Notes only</option>
+              <option value="issues">Invalid inputs</option>
+              <option value="unscored">Empty / crowd</option>
+              <option value="low">IoU below 0.95</option>
+              <option value="single">1 px in class</option>
+              <option value="invisible">IoU 1 + change</option>
+              <option value="hole_coverage">Hole coverage</option>
+              <option value="holes">Hole structure</option>
+              <option value="boundary">Internal edge</option>
+              <option value="count">Count</option>
+              <option value="coverage">Area</option>
+              <option value="composition">Composition</option>
+              <option value="overlap">Overlap</option>
+              <option value="metadata">Metadata</option>
+              <option value="path_review">Path review</option>
+              <option value="multipart_hint">Multi-part</option>
+              <option value="clipped">Clipping</option>
+            </select>
+          </div>
+          <div id="list"></div>
+          <div id="pages">
+            <button id="prev" class="btn">←</button><span id="page"></span
+            ><button class="btn" id="next">→</button>
+          </div>
+          <div class="fine" id="listnote"></div>
+        </aside>
+        <article>
+          <div class="inspect">
+            <div class="inspectTitle">
+              <h2 id="current"></h2>
+              <div class="note" id="dims"></div>
+            </div>
+            <div class="switch" id="switch">
+              <button data-mode="original">COCO</button
+              ><button data-mode="diff" aria-pressed="true">Overlay</button
+              ><button data-mode="export">YOLO</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <div class="viewport" id="view"></div>
+            <div class="hud" id="hud"></div>
+            <div class="zoom">
+              <button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button
+              ><button id="plus" aria-label="Zoom in">+</button>
+            </div>
+            <button class="tile" id="tile" hidden></button>
+          </div>
+          <div class="legend">
+            <span class="square common">Common</span><span class="square added">Added</span
+            ><span class="square lost">Lost</span> <span class="spacer"></span
+            ><label><input id="outline" type="checkbox" checked /> Contours</label>
+          </div>
+          <div id="details"></div>
+        </article>
+      </section>
+      <details class="panel" id="batch">
+        <summary>Batch diagnostics</summary>
+        <div id="batchbody"></div>
+      </details>
+      <details class="panel">
+        <summary>Method &amp; input notes</summary>
+        <div id="method"></div>
+      </details>
+      {% if demo %}<div id="coverage" class="note" style="margin-top:16px"></div>{% endif %}
+      <footer>
+        MaskDiff <span>•</span> center-evenodd-v1 <span>•</span> Measured at source resolution
+      </footer>
+    </main>
+    <script type="application/octet-stream" id="metrics-data">{{metrics}}</script>
+    <script type="application/octet-stream" id="csv-data">{{csv}}</script>
+    <script type="application/octet-stream" id="layer-data">{{layers}}</script>
+    <script>
+      {{js|safe}}
+    </script>
+  </body>
+</html>

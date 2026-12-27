@@ -1,0 +1,54 @@
+{
+  "sv": {
+    "coco": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    },
+    "penn": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    },
+    "taco": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    }
+  },
+  "ultra": {
+    "coco": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    },
+    "penn": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    },
+    "taco": {
+      "clean": 12,
+      "drop": 12,
+      "duplicate": 12,
+      "missing": 12,
+      "pixel": 12,
+      "swap": 12
+    }
+  }
+}

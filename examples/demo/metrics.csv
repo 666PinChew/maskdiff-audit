@@ -1,0 +1,11 @@
+image,status,reason,class_id,signals,notes,inter,union,added,lost,added_in_void,count_delta,area_l1,edge_changes,excluded_edges,overlap_changed_px,left_instances,left_area,left_holes,left_hole_area,left_large_holes,left_large_hole_area,left_small_holes,left_small_hole_area,left_overlap_px,right_instances,right_area,right_holes,right_hole_area,right_large_holes,right_large_hole_area,right_small_holes,right_small_hole_area,right_overlap_px
+bench/washer.png,compared,,31,coverage|hole_coverage|holes,,800,1000,200,0,200,0,200,0,0,0,1,800,1,200,1,200,0,0,0,1,1000,0,0,0,0,0,0,0
+control/part_022.png,compared,,7,,,78848,78848,0,0,0,0,0,0,0,0,1,78848,0,0,0,0,0,0,0,1,78848,0,0,0,0,0,0,0
+control/part_023.png,compared,,7,,,72128,72128,0,0,0,0,0,0,0,0,1,72128,0,0,0,0,0,0,0,1,72128,0,0,0,0,0,0,0
+control/part_024.png,compared,,7,,,65408,65408,0,0,0,0,0,0,0,0,1,65408,0,0,0,0,0,0,0,1,65408,0,0,0,0,0,0,0
+control/part_025.png,compared,,7,,,58688,58688,0,0,0,0,0,0,0,0,1,58688,0,0,0,0,0,0,0,1,58688,0,0,0,0,0,0,0
+line-01/bracket_019.png,compared,,7,count|multipart_hint,,49920,49920,0,0,0,1,49920,0,0,0,1,49920,0,0,0,0,0,0,0,2,49920,0,0,0,0,0,0,0
+line-01/flange_017.png,compared,,7,coverage|hole_coverage|holes,,49100,78480,29224,156,29200,0,29068,0,0,0,1,49256,9,29200,9,29200,0,0,0,1,78324,0,0,0,0,0,0,0
+line-01/joint_018.png,compared,,7,boundary,,100352,100352,0,0,0,0,14336,512,0,0,2,100352,0,0,0,0,0,0,0,2,100352,0,0,0,0,0,0,0
+line-02/seal_020.png,compared,,31,coverage,,61932,68460,3264,3264,0,0,0,0,0,0,1,65196,0,0,0,0,0,0,0,1,65196,0,0,0,0,0,0,0
+line-02/tab_021.png,compared,,7,coverage,,67583,67584,0,1,0,0,1,0,0,0,1,67584,0,0,0,0,0,0,0,1,67583,0,0,0,0,0,0,0
