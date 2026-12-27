@@ -1,5 +1,7 @@
 # MaskDiff 中文快速上手
 
+[返回英文 README / Back to English](../README.md)
+
 COCO 标注导出成 YOLO 多边形后，实例数量相同，孔洞可能已经消失。两张掩膜的 IoU 等于 1，两个物体之间的分界线也可能移动。MaskDiff 只读取标注，在本机生成可交互的离线报告，无需原图、模型或 GPU。
 
 ## 直接体验，无需安装
@@ -23,6 +25,8 @@ COCO 标注导出成 YOLO 多边形后，实例数量相同，孔洞可能已经
 py -3.12 -m pip install maskdiff-audit
 py -3.12 -m maskdiff demo --open
 ```
+
+如果 Python 的 Scripts 目录已加入 PATH，也可以直接运行 `maskdiff demo --open`。启动网页版时把上面的 `demo --open` 换成 `web` 即可。
 
 ## 在本机运行
 
@@ -48,8 +52,8 @@ python3 -m venv .venv
 
 ## 比较自己的导出文件
 
-1. Windows 运行 `.\.venv\Scripts\maskdiff.exe web`，Linux 或 macOS 运行 `.venv/bin/maskdiff web`。打开 [本机页面](http://127.0.0.1:8765/)。端口占用时加 `--port 8766`，退出时在终端按 Ctrl+C。
-2. 选择 COCO 实例分割 JSON 和 YOLO 标签根目录。源文件名为 `train/part.png` 时，根目录下要有 `train/part.txt`。想先练习，可以使用 [样例输入](../examples/demo/input) 下的 `coco.json`、`labels` 和 `mapping.json`。
+1. 启动本地网页。如果你是从 PyPI 安装的，运行 `maskdiff web`（Windows 找不到命令时用 `py -3.12 -m maskdiff web`）；如果你是按上面「在本机运行」用源码虚拟环境安装的，Windows 运行 `.\.venv\Scripts\maskdiff.exe web`，Linux 或 macOS 运行 `.venv/bin/maskdiff web`。打开 [本机页面](http://127.0.0.1:8765/)。端口占用时加 `--port 8766`，退出时在终端按 Ctrl+C。
+2. 选择 COCO 实例分割 JSON 和 YOLO 标签根目录。源文件名为 `train/part.png` 时，根目录下要有 `train/part.txt`。想先练习，可以使用本仓库 [样例输入](../examples/demo/input) 下的 `coco.json`、`labels` 和 `mapping.json`（点 **Code → Download ZIP** 下载源码解压后，或解压 Release 的源码压缩包后即可找到该目录）。
 3. 可选 `data.yaml`，只读取 `names`。点击 **Review class mapping**，先看匹配数量，再核对类别编号。样例应为 10 / 10。如果多数路径不匹配，按页面给出的示例检查目录层级、大小写和重名文件。没有 YAML 时默认按 COCO 类别 ID 排序预填。
 4. 勾选确认框。**Save mapping.json** 可保存映射供命令行复用。点击 **Generate report** 完成分析。关闭前点击 **Save HTML**，报告内还可下载 CSV 和 JSON。
 
@@ -57,8 +61,10 @@ python3 -m venv .venv
 
 ## 用自带数据复现
 
+以下命令需在包含 `examples` 文件夹的源码根目录运行（样例输入随源码提供）。把开头的命令前缀按你的安装方式选择即可：PyPI 且已加入 PATH 用 `maskdiff`；Windows 找不到 PATH 用 `py -3.12 -m maskdiff`；源码 `.venv` 环境用 `.\.venv\Scripts\maskdiff.exe`：
+
 ```powershell
-.\.venv\Scripts\maskdiff.exe compare --coco examples/demo/input/coco.json --labels examples/demo/input/labels --mapping examples/demo/input/mapping.json --out my-audit
+maskdiff compare --coco examples/demo/input/coco.json --labels examples/demo/input/labels --mapping examples/demo/input/mapping.json --out my-audit
 ```
 
 输出为 `my-audit/report.html`、`metrics.json`、`metrics.csv`。每次使用新的输出目录。用 `--share --no-shapes` 生成去掉源记录及预览的副本。

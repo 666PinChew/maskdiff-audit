@@ -1,8 +1,12 @@
 # MaskDiff
 
+**English** · [简体中文](docs/quickstart-zh.md)
+
+[![Checks](https://github.com/666PinChew/maskdiff-audit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/666PinChew/maskdiff-audit/actions/workflows/checks.yml) [![PyPI](https://img.shields.io/pypi/v/maskdiff-audit)](https://pypi.org/project/maskdiff-audit/) [![Python](https://img.shields.io/badge/python-%3E%3D3.11-blue)](https://pypi.org/project/maskdiff-audit/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Check what changed when you exported COCO instance masks to YOLO polygons.** Run a local comparison before training and send a teammate one interactive HTML file. No source photos, model, GPU or account required.
 
-[Try the demo](#try-the-demo) · [30-second video](docs/assets/walkthrough.mp4) · [Report screenshot](docs/assets/report.png) · [Real-data study](docs/field-study.md) · [中文上手](docs/quickstart-zh.md)
+[Try the demo](#try-the-demo) · [Install from PyPI](#install-from-pypi) · [30-second video](docs/assets/walkthrough.mp4) · [Report screenshot](docs/assets/report.png) · [Real-data study](docs/field-study.md) · [中文上手](docs/quickstart-zh.md)
 
 ![A synthetic COCO flange has nine holes. The exported YOLO polygon covers all nine. The overlay highlights 29,200 added pixels inside the original holes.](docs/assets/overview.gif)
 
@@ -55,12 +59,12 @@ Expect `10 compared | 6 changed | 0 invalid | 0 unmatched`. The terminal prints 
 
 ## Check your own export
 
-1. Start the local app with `.\.venv\Scripts\maskdiff.exe web` on Windows or `.venv/bin/maskdiff web` on Linux or macOS. Open [127.0.0.1:8765](http://127.0.0.1:8765/).
+1. Start the local app. If you installed from PyPI, run `maskdiff web` (on Windows, `py -3.12 -m maskdiff web` also works). If you used the source `.venv` install below, run `.\.venv\Scripts\maskdiff.exe web` on Windows or `.venv/bin/maskdiff web` on Linux or macOS. Open [127.0.0.1:8765](http://127.0.0.1:8765/).
 2. Select your COCO instances JSON and YOLO **labels folder**. If the JSON says `train/part.png`, that folder should contain `train/part.txt`. Add `data.yaml` if available.
-3. Click **Review class mapping**. Check the path count and each class index. Confirm the mapping, then select **Generate report**. For a dry run, use [the sample inputs](examples/demo/input).
+3. Click **Review class mapping**. Check the path count and each class index. Confirm the mapping, then select **Generate report**. For a dry run, use [the sample inputs](examples/demo/input) from this GitHub repository (included in Code → Download ZIP and in the Release source archive).
 4. Start with invalid inputs, then try **IoU 1 + change** to catch structural changes that a coverage score misses. Use **Save HTML** before closing the tab. Stop the server with Ctrl+C.
 
-**Prefer the terminal?** In an activated environment, run this from the project root with the bundled mapping.
+**Prefer the terminal?** Run this from the root of the extracted source archive with the bundled sample mapping:
 
 ```sh
 maskdiff compare --coco examples/demo/input/coco.json --labels examples/demo/input/labels --mapping examples/demo/input/mapping.json --out first-audit
